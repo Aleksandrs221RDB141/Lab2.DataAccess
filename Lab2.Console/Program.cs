@@ -1,44 +1,52 @@
 ﻿using Lab2.DataAccess;
-using Microsoft.EntityFrameworkCore;
 
-using var db = new OwnerDbContext();
-// Add
-var owner = db.Owners.FirstOrDefault() ?? db.Owners.Add(new Owner
+Console.WriteLine("Resetting and seeding OwnerDb...");
+
+using (var db = new OwnerDbContext())
 {
-    Name = "Alex",
-    Surname = "Ivanov",
-    DriverLicense = "A1234567"
-}).Entity;
 
-db.Cars.Add(new Car
-{
-    Brand = "BMW",
-    Model = "320",
-    LicensePlate = "AB-2234",
-    owner = owner
-});
-db.SaveChanges();
+    db.Database.EnsureDeleted();
+    db.Database.EnsureCreated();
 
-// Update
-var toUpdate = db.Cars.First(c => c.Brand == "BMW");
-toUpdate.Model = "320d";
-db.SaveChanges();
 
-// Delete
-var toDelete = db.Cars.First(c => c.Model == "320d");
-db.Cars.Remove(toDelete);
-db.SaveChanges();
-Console.WriteLine("Add/Update/Delete done.");
 
-// Search
-var carsOfAlex = db.Cars
-    .Include(c => c.owner)
-    .Where(c => c.owner.Name == "Alex")
-    .ToList();
+    var owner1 = new Owner
+    {
+        Name = "Alex",
+        Surname = "Ivanov",
+        DriverLicense = "A1234567"
+    };
 
-foreach (var c in carsOfAlex)
-    Console.WriteLine($"{c.ID}: {c.Brand} {c.Model} [{c.LicensePlate}] — {c.owner.Name} {c.owner.Surname}");
+    var owner2 = new Owner
+    {
+        Name = "Ian",
+        Surname = "Mezis",
+        DriverLicense = "A2222227"
+    };
 
-var firstBmw = db.Cars.FirstOrDefault(c => c.Brand == "BMW");
-Console.WriteLine(firstBmw == null ? "Not found" : $"Found: {firstBmw.Model}");
+    db.Owners.AddRange(owner1, owner2);
 
+
+    var car1 = new Car
+    {
+        Brand = "BMW",
+        Model = "320",
+        LicensePlate = "AB-2234",
+        owner = owner1
+    };
+
+    var car2 = new Car
+    {
+        Brand = "Mercedes",
+        Model = "325",
+        LicensePlate = "AB-23334",
+        owner = owner2
+    };
+
+    db.Cars.AddRange(car1, car2);
+
+    db.SaveChanges();
+
+    Console.WriteLine("Seed done.");
+    Console.WriteLine($"Owners: {db.Owners.Count()}, Cars: {db.Cars.Count()}");
+}

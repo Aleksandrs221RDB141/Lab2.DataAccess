@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab2.DataAccess", "Lab2.Dat
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab2.Console", "Lab2.Console\Lab2.Console.csproj", "{8B168742-CDCC-4432-8DED-BEBEC63097DA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab3.WpfApplication", "Lab3.WpfApplication\Lab3.WpfApplication.csproj", "{6CC0A280-0E12-45AD-8B2C-47D2A8D4582E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{8B168742-CDCC-4432-8DED-BEBEC63097DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8B168742-CDCC-4432-8DED-BEBEC63097DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8B168742-CDCC-4432-8DED-BEBEC63097DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CC0A280-0E12-45AD-8B2C-47D2A8D4582E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CC0A280-0E12-45AD-8B2C-47D2A8D4582E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CC0A280-0E12-45AD-8B2C-47D2A8D4582E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CC0A280-0E12-45AD-8B2C-47D2A8D4582E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
